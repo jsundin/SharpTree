@@ -56,6 +56,22 @@ C:\Users\someuser
     - `S` = system
     - `J` = reparse point (or junction)
 
+Using arguments in Sliver can be a bit tricky, but basically:
+```
+sliver (WEE_EYEBALL) > tree '' -a -x 'c:\$recycle.bin\'
+
+[*] tree output:
+c:\$recycle.bin\
+|-- S-1-5-18/ [HS]
+|   [ACCESS DENIED]
+|-- S-1-5-21-8412240641-280394533-3154469444-1000/ [HS]
+|   [ACCESS DENIED]
++-- S-1-5-21-8412240641-280394533-3154469444-1001/ [HS]
+    +-- desktop.ini [HS]
+```
+
+`tree -- -a -x c:\\$recycle.bin` would also work, but not `tree -- -a -x c:\\$recycle.bin\\`.
+
 ## Sliver
 ```
 execute-assembly SharpTree.exe
